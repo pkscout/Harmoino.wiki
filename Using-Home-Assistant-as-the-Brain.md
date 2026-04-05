@@ -8,3 +8,303 @@ I have three things I'm controlling with Home Assistant and the Harmony Companio
 
 I have an automation that listens for the Key Press from the Harmoino OpenHub device and routes things as needed.  I have a few helpers that store things like the device I'm controlling (so that the remote can switch which device is showing on the TV and which device HA is controlling).  And then I have a bunch of scripts for each button.  There's one "general" script for each button and then three more scripts for each button (one for each of the devices I have).
 # Examples of All the Scripts
+## The General Routing Script
+This the the automation that listens for the KeyPress and then routes the action as appropriate.
+```
+alias: Harmoino OpenHub
+description: ""
+triggers:
+  - entity_id:
+      - sensor.harmoino_openhub_key_press
+    trigger: state
+conditions:
+  - condition: or
+    conditions:
+      - condition: state
+        entity_id: media_player.sony_xr_65x90l_television
+        state:
+          - "on"
+      - condition: template
+        value_template: >-
+          {{ trigger.to_state.state == 'tv_clicked' or trigger.to_state.state ==
+          'movie_clicked' }}
+        alias: If TV or Movie Button Clicked
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'off' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_power_off
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'tv_clicked' }}"
+        sequence:
+          - if:
+              - condition: state
+                entity_id: media_player.sony_xr_65x90l_television
+                state: "off"
+            then:
+              - action: script.uc_general_power_on
+                metadata: {}
+                data: {}
+          - metadata: {}
+            data: {}
+            action: script.uc_change_activity_to_kodi
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'tv_long' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_change_activity_to_tv
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'movie_clicked' }}"
+        sequence:
+          - if:
+              - condition: state
+                entity_id: media_player.sony_xr_65x90l_television
+                state: "off"
+            then:
+              - action: script.uc_general_power_on
+                metadata: {}
+                data: {}
+          - metadata: {}
+            data: {}
+            action: script.uc_change_activity_to_appletv
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'up' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_up
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'channel_up' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_channel_up
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'down' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_down
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'channel_down' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_channel_down
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'left' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_left_simple
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'right' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_right_simple
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'ok' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_select
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'exit' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_back
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'volume_up' }}"
+        sequence:
+          - action: script.uc_bravia_volume_up
+            metadata: {}
+            data: {}
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'mute' }}"
+        sequence:
+          - action: script.uc_bravia_volume_mute
+            metadata: {}
+            data: {}
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'volume_down' }}"
+        sequence:
+          - action: script.uc_bravia_volume_down
+            metadata: {}
+            data: {}
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'play' }}"
+        sequence:
+          - data: {}
+            action: script.uc_general_playpause
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'pause' }}"
+        sequence:
+          - data: {}
+            action: script.uc_general_playpause
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'stop' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_stop
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'red' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.reset_kodi_integration
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'menu' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_menu_simple
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'info' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_info
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'blue' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_system
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'forward' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_step_forward
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'forward_long' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_fast_forward
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'backward' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_step_back
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'backward_long' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_rewind
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'return' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_return
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number0' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num0
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number1' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num1
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number2' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num2
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number3' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num3
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number4' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num4
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number5' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num5
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number6' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num6
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number7' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num7
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number8' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num8
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.to_state.state == 'number9' }}"
+        sequence:
+          - metadata: {}
+            data: {}
+            action: script.uc_general_num9
+mode: queued
+max: 10
+```
+
