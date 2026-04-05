@@ -7,11 +7,19 @@ Once you have the Arduino IDE installed, you need to add an additional source fo
 1. Find the SETTINGS menu to open the settings (it's in slightly different places depending on your platform)
 1. At the bottom of the settings page, there is an option called ADDITIONAL BOARD MANGER URLS.  Paste `https://espressif.github.io/arduino-esp32/package_esp32_index.json` into that field and click OK to save the settings.
 ## Download the Needed Arduino Sketch
-Go to [the releases page for this repo](https://github.com/pkscout/Harmoino/releases) and download the current release.  Then unzip it and open it in the IDE.
+Go to [the releases page for this repo](https://github.com/pkscout/Harmoino/releases) and download the current release.  Then unzip it and open the sketch in the HomeAssistantHub folder in the IDE.
 ## Custom Library for Home Assistant Integration
 There is a really good library for Home Assistant integration, but the one thing it didn't do was let me set an entity category for device entities (so that things show up in the Sensors, Configuration, and Diagnostic areas in the Home Assistant device.  I've waited two years for the maintainer to merge my changes to allow that, but they haven't.  So you'll have to grab my fork and install it.  To do that:
-1. Go to [the releases for my fork of the arduino-home-assistant package] and download the release as a .zip file.
+1. Go to [the releases for my fork of the arduino-home-assistant package](https://github.com/pkscout/arduino-home-assistant/releases/) and download the release as a .zip file.
 2. In the IDE go to SKETCH > INCLUDE LIBRARY > ADD .ZIP LIBRARY
 3. Pick the .zip of arduino-home-assistant
 
-Ta da!  The updated library is now installed.
+Ta da!  The library is now installed.
+## Configure the Software
+In the IDE in the upper right corner there are three dots.  Click on that to get a menu and select NEW TAB.  Name the file `arduino_secrets.h`.  If you're using the Adafruit Feather board I mentioned, you can add the following:
+```
+#define BROKER_ADDR IPAddress(172,16,1,5)
+#define SECRET_SSID "Your wireless network name"
+#define SECRET_PASS "Your wireless network password"
+```
+The BROKER_ADDR 
