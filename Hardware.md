@@ -51,6 +51,6 @@ There are STL files included for both the Adafruit Feather and the wESP32.  In b
 
 Here's what the two cases look like when closed.
 
-![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
-
 ![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
+
+![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
