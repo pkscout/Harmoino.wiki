@@ -6,10 +6,12 @@ I have three things I'm controlling with Home Assistant and the Harmony Companio
 1. An OSMC box running Kodi (via the official Kodi integration).
 1. An AppleTV (via the official AppleTV integration).
 
-I have an automation that listens for the Key Press from the Harmoino OpenHub device and routes things as needed.  I have a few helpers that store things like the device I'm controlling (so that the remote can switch which device is showing on the TV and which device HA is controlling).  And then I have a bunch of scripts for each button.  There's one "general" script for each button and then three more scripts for each button (one for each of the devices I have).
+I have an automation that listens for the Key Press from the Harmoino OpenHub device and routes things as needed.  I have a helper that stores the device I'm controlling (so that the remote can switch which device is showing on the TV and which device HA is controlling).  And then I have a bunch of scripts for each button.  There's one "general" script for each button and then three more scripts for each button (one for each of the devices I have).
 # Examples of All the Scripts
 ## The General Routing Script
-This the the automation that listens for the KeyPress and then routes the action as appropriate.  The conditions in this automation are so that the remote doesn't really do anything if the TV is off (except turn the TV on using either the TV or Movie buttons on the remote).  That makes it somewhat kitty proof (don't ask).  If you look closely, you'll see that the volume controls go directly to a Bravia script.  That way the volume controls on the remote always control the TV remote no matter what device I'm controlling.  This replicates the function the Harmony Hub had to have a set of buttons that controlled the same thing no matter what device you selected.
+This the the automation that listens for the KeyPress and then routes the action as appropriate.  The conditions in this automation are so that the remote doesn't really do anything if the TV is off (except turn the TV on using either the TV or Movie buttons on the remote).  That makes it somewhat kitty proof (don't ask).
+
+If you look closely, you'll see that the volume controls go directly to a Bravia script.  That way the volume controls on the remote always control the TV remote no matter what device I'm controlling.  This replicates the function the Harmony Hub had to have a set of buttons that controlled the same thing no matter what device you selected.  Another thing you'll notice is that some of the states end with `_clicked` or `_long` and some don't.  Harmoino can define whether a button is a single click thing or something that you click or long press.  See the appendix for more information on that.
 ```
 alias: Harmoino OpenHub
 description: ""
