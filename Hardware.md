@@ -42,5 +42,9 @@ Solder the headers to the wESP32, then plug the wires into the right place.  A w
 
 ![IMG_0062](https://github.com/user-attachments/assets/180c7cab-fc76-4b65-8551-218c15d13fda)
 
+And here's the case when closed.
+
+![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
+
 
 
