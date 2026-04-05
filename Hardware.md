@@ -8,4 +8,15 @@ You need to wire the NRF24L01+ to your ESP32 by connecting the three SPI pins (M
 
 <img width="230" height="241" alt="b421482fb2f9c697f6eecdac9b9c871046985499" src="https://github.com/user-attachments/assets/2df56fb9-d8f5-4fd0-9a7f-657b9e291c21" /> <img width="266" height="200" alt="9ce3c2dce2da225fb15184ba52acf1474598d193" src="https://github.com/user-attachments/assets/cb200802-0bfe-4e6e-983a-29c4f8006dd1" />
 ## Adafruit Feather Example
-My first try with this was using an [Adafruit ESP32-S3 Feather](https://www.adafruit.com/product/5323).  The default pins for CE and CSN will work fine, so there's a minimum amount of configuration you have to do to get everything working with this board.  Here's what it looks like with all the pins connected.
+My first try with this was using an Adafruit ESP32-S3 Feather.  The default pins for CE and CSN will work fine, so there's a minimum amount of configuration you have to do to get everything working with this board.
+
+## Parts
+Here are the parts you need:
+- [Adafruit ESP32-S3 Feather](https://www.adafruit.com/product/5323) (any feather will probably work - although you might have to double check the default pins)
+- [NRF24L01+](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY)
+- [Seven 3" female to female jumper wires](https://www.adafruit.com/product/794)
+- [Two M2.5x5mm screws](https://www.amazon.com/dp/B0DLKG6JK6) (if you are printing the case provided in this package)
+
+Here's what it looks like with all the pins connected.
+
+![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
