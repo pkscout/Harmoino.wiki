@@ -1,0 +1,17 @@
+# Installing
+## Get the Arduino IDE
+Yup, you're going to have to install an IDE to get this running.  I tried to make things as easy as I can, but this is the one thing I can't get around.  This isn't meant to be a complete tutorial on using the IDE, so you're going to get broad strokes here.You can get the [IDE from the Arduino web site](https://www.arduino.cc/en/software/#ide).
+## Board Definition Packages
+Once you have the Arduino IDE installed, you need to add an additional source for board definition packages.
+1. Open the IDE.
+1. Find the SETTINGS menu to open the settings (it's in slightly different places depending on your platform)
+1. At the bottom of the settings page, there is an option called ADDITIONAL BOARD MANGER URLS.  Paste `https://espressif.github.io/arduino-esp32/package_esp32_index.json` into that field and click OK to save the settings.
+## Download the Needed Arduino Sketch
+Go to [the releases page for this repo](https://github.com/pkscout/Harmoino/releases) and download the current release.  Then unzip it and open it in the IDE.
+## Custom Library for Home Assistant Integration
+There is a really good library for Home Assistant integration, but the one thing it didn't do was let me set an entity category for device entities (so that things show up in the Sensors, Configuration, and Diagnostic areas in the Home Assistant device.  I've waited two years for the maintainer to merge my changes to allow that, but they haven't.  So you'll have to grab my fork and install it.  To do that:
+1. Go to [the releases for my fork of the arduino-home-assistant package] and download the release as a .zip file.
+2. In the IDE go to SKETCH > INCLUDE LIBRARY > ADD .ZIP LIBRARY
+3. Pick the .zip of arduino-home-assistant
+
+Ta da!  The updated library is now installed.
