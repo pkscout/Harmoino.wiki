@@ -2,7 +2,11 @@
 ## Harmony Hub Remote
 I know.  It feels like it should go without saying, but you need the Harmony Hub and remote if you're going to use the remote.  Amazingly, you can still [pick these things up](https://www.amazon.com/Logitech-915-000194-Harmony-Control-Smartphone/dp/B00ZYIFXSM/), and the remote is still one of the best ones I've ever used.  You'll only need the hub for the initial pairing.  After that, you can put it in the attic somewhere and think longingly of what could have been.
 ## ESP32 board
-You're going to need an ESP32 board that supports WiFi or the RTL8201 LAN chipset.  For WiFi, it seems like almost every board I've tried works fine with the default WiFi package in Arduino.  If you WiFi requires a special WiFi header (i.e. not `WiFi.h`, then you might still be able to get it to work, but you might have to modify the sketch code).  For the RTL8201, I only tested a wESP32, but the code does let you configure basically all the options when initiating the board via `ETH.begin()`, so in theory if your board's RTL8201 doesn't work by default, you should be able to update the Harmoino software config to get it working.
+You're going to need an ESP32 board that supports WiFi or the RTL8201 LAN chipset.
+
+For WiFi, it seems like almost every board I've tried works fine with the default WiFi package in Arduino.  If you WiFi requires a special WiFi header (i.e. not `WiFi.h`), then you might still be able to get it to work, but you might have to modify the sketch code.
+
+For the RTL8201, I only tested a wESP32, but the code does let you configure basically all the options when initiating the board via `ETH.begin()`, so in theory if your board's RTL8201 doesn't work by default, you should be able to update the Harmoino software config to get it working.
 
 The board also needs to support SPI and define the pins for that via a board definition file.  The board needs to provide 3.3v on the header (as well as ground).  You also need two free GPIO pins (so a total of five pins given the three you need for SPI).
 ## NRF24L01+ Wireless Transceiver Module
