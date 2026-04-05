@@ -48,3 +48,15 @@ The USE_WIRED option is what tells the sketch to compile for a board that has an
 If you need to do more configuration, there is an appendix in the wiki with all the options.
 ## Install Everything on the ESP32
 You are almost there, I swear.  Plug your board into a USB port on your computer.  Once the board powers up, there is a menu to the right of the three blueish buttons where you can select the option SELECT OTHER BOARD AND PORT.  Find your board in the right hand list, then pick the USB port on the right (it will almost certainly have USB in the name).  After that, click the middle button (the one with the arrow pointing to the left), and that should compile the sketch and upload it to the board.  Once it's done, the board will reboot.
+
+# Usage
+If everything went right, you should be able to go into Home Assistant and find the new device.  It should be in SETTINGS > DEVICES & SERVICES > MQTT.  If you didn't change the name, it will be called Harmoino OpenHub.
+## Pairing
+You should see a bunch of sensors.  For right now focus on the Diagnostics section.  If RADIO STATUS says `On` and REMOTE ADDRESS says `ready for pairing` then you are good to go.  If the radio isn't on, you'll have to check the hardware setup and make sure you used the right SPI pins and that you either used the default CE/CSN pins or defined new ones during configuration.
+
+Plug in your Harmony Hub and wait for it to finish booting.  Then press the Pair/Reset button on the back.  The Harmony Hub should start blinking red.  Relatively soon after that, you should briefly see a remote address appear in the REMOTE ADDRESS field and the Harmony Hub should stop blinking. The ESP32 will then reboot.  Once it's rebooted, you should see all the sensors become available again within a minute of boot.  If you see an address like `0xF305984508` in the REMOTE ADDRESS field and the RADIO STATUS says `On`, then you have succeeded.  If you click a button on the remote, you should see it in the Key Press sensor.
+# About the Configuration Buttons
+There are three buttons in the Configuration area.
+- Reboot - this will do a soft reboot of the ESP32.
+- Reset - this will erase the remote address from the ESP32 and reboot it.  It will come up in pairing mode again.
+- Migrate - If you have a remote address for your remote but your hub doesn't work anymore, you can add it to the ESP32 manually.  You need to put `#define REMOTE_ADR 0xF305984508` (or whatever your remote address is) in your `arduino_secrets.h` file and then recompile the sketch and upload it to the board.  After the ESP32 reboots, push the MIGRATE button.  This will move the remote address to the ESP32 and reboot it. 
