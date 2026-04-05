@@ -23,18 +23,24 @@ Solder the headers to the Feather, then plug in the wires in the right place.  I
 
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
 
-and here's the case when closed.
+And here's the case when closed.
 
 ![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
 
-#wESP32
-I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is great, as I don't even need an extra USB cable for power.
+# wESP32 Example
+I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is doubly great, as I don't even need an extra USB cable for power.
 ### Parts
 Here are the parts you need:
 - [wESP32](https://wesp32.com)
-- [wESP32-Prog submodule] (https://wesp32.com/wesp32-prog/) (you only need one of these even if you have multiple wESP32 boards)
+- [wESP32-Prog submodule](https://wesp32.com/wesp32-prog/) (you only need one of these even if you have multiple wESP32 boards)
 - [NRF24L01+](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY)
+- [20 header pins in two 10 pin groups](https://www.adafruit.com/product/392)
 - [Seven 3" female to female jumper wires](https://www.adafruit.com/product/794)
 - [Four M2.5x5mm screws](https://www.amazon.com/dp/B0DLKG6JK6) (if you are printing the case provided in this package)
+
+Solder the headers to the wESP32, then plug the wires into the right place.  A word of warning so that you can avoid wasting six hours like I did.  The [Pinout diagram for the wESP32](https://wesp32.com/hardware/) is confusing.  It shows a bunch of numbers by each pin.  Those are a lie.  They are just what I will call positional numbers.  They are most definitely not the GPIO numbers.  There is nothing on that diagram called GPIO.  Instead, look at the IO numbers.  **Those** are the pin numbers you want.  Also, there are two SPI buses (at least in theory).  Use the VSPI bus.  Just pretend the HSPI bus does not exist, because by default the Arduino SPI doesn't understand how to use it.  For power, use the one marked as 3.3v (positional pin 2) and the GND right next to it (positional pin 1).  Wire up the MOSI, MISO, and SCK for SPI (positional pins 3, 7, and 11).  Use GPIO2 (positional pin 18) for the CE pin and GPIO4 (positional pin 15) for the CSN pin.  See?  Easy peasy.  Here's what it looks like after you've yelled at the world for six hours and then figured out how to wire it:
+
+![IMG_0062](https://github.com/user-attachments/assets/180c7cab-fc76-4b65-8551-218c15d13fda)
+
 
 
