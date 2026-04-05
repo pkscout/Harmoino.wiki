@@ -30,7 +30,7 @@ Solder the headers to the Feather, then plug in the wires in the right place.  I
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
 
 You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.
-# wESP32 Example
+## wESP32 Example
 I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is doubly great, as I don't even need an extra USB cable for power.
 ### Parts
 Here are the parts you need:
