@@ -360,7 +360,7 @@ icon: mdi:remote
 max: 10
 ```
 ### Device Specific Button Script
-Here's the specific script for the Kodi down action that is called above.  Honestly, this just does one thing, so you could probably get away with just putting this in the general button script.  I have some device specific scripts that are more complicated though, so to be consistent each device specific button gets it's own script.
+Here's the specific script for the Kodi down action that is called above.  Honestly, this just does one thing, so you could probably get away with just putting this in the general button script.  I have some device specific button scripts that are more complicated though, so to be consistent each device specific button gets it's own script.
 ```
 alias: UC Kodi Down
 sequence:
@@ -371,5 +371,24 @@ sequence:
     action: kodi.call_method
 mode: queued
 icon: mdi:remote
+max: 10
+```
+## Turning Everything Off
+When I press the OFF button, this turns everything off, which is really just the TV and suspending the AppleTV.  The Kodi device stays on all the time.  It also sets the helper to `none` so that at the next start there is no assumption about what device is active.
+```
+sequence:
+  - data:
+      value: none
+    target:
+      entity_id: input_text.uc_activity
+    action: input_text.set_value
+  - data: {}
+    action: script.uc_bravia_poweroff
+  - data: {}
+    action: script.uc_appletv_suspend
+alias: UC General Power Off
+mode: queued
+icon: mdi:remote
+description: ""
 max: 10
 ```
