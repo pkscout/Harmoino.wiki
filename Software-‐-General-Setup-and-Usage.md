@@ -1,3 +1,6 @@
+# Prerequisites 
+You must have a MQTT broker running already.  If you don't have one, you can [install the official Mosquitto Broker Home Assistant App](https://github.com/home-assistant/addons/blob/master/mosquitto/DOCS.md).
+
 # Installing
 ## Get the Arduino IDE
 Yup, you're going to have to install an IDE to get this running.  I tried to make things as easy as I can, but this is the one thing I can't get around.  This isn't meant to be a complete tutorial on using the IDE, so you're going to get broad strokes here.You can get the [IDE from the Arduino web site](https://www.arduino.cc/en/software/#ide).
@@ -22,4 +25,8 @@ In the IDE in the upper right corner there are three dots.  Click on that to get
 #define SECRET_SSID "Your wireless network name"
 #define SECRET_PASS "Your wireless network password"
 ```
-The BROKER_ADDR 
+The BROKER_ADDR is the IP address of your MQTT server.  If you're using the Mosquitto Broker Home Assistant App, that's the IP of your Home Assistant device.  Some MQTT setups require you to have a username and password.  If that's the case for you, also add the following the file:
+```
+#define BROKER_USER "mqtt user"
+#define BROKER_PASS "mqtt password"
+```
