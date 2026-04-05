@@ -307,4 +307,21 @@ actions:
 mode: queued
 max: 10
 ```
-
+## Switching to Another Device
+This example switches to the AppleTV.  The `input_text.uc_activity` helper tells HA which device to have the remote control.
+```
+alias: UC Change Activity to AppleTV
+sequence:
+  - target:
+      entity_id: input_text.uc_activity
+    data:
+      value: appletv
+    action: input_text.set_value
+  - action: script.uc_bravia_hdmi3
+    data: {}
+  - data: {}
+    action: script.uc_appletv_wake
+mode: queued
+icon: mdi:remote
+max: 10
+```
