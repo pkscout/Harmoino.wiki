@@ -310,7 +310,7 @@ mode: queued
 max: 10
 ```
 ## Switching to Another Device
-This example switches to the AppleTV.  The `input_text.uc_activity` helper tells HA which device to have the remote control.
+This example switches to the AppleTV.  The `input_text.uc_activity` helper tells HA which device to have the remote control.  The general routing script calls this one when the TV activity button is clicked.
 ```
 alias: UC Change Activity to AppleTV
 sequence:
@@ -329,6 +329,7 @@ max: 10
 ```
 ## Doing Something When a Button Is Pressed
 This is an example of a general button script that routes to a device specific script based on what device is in the helper.
+### General Button Script
 ```
 alias: UC General Down
 sequence:
@@ -354,6 +355,20 @@ sequence:
         sequence:
           - data: {}
             action: script.uc_bravia_down
+mode: queued
+icon: mdi:remote
+max: 10
+```
+### Device Specific Button Script
+Here's the specific script for the Kodi down action that is called above.  Honestly, this just does one thing, so you could probably get away with just putting this in the general button script.  I have some device specific scripts that are more complicated though, so to be consistent each device specific button gets it's own script.
+```
+alias: UC Kodi Down
+sequence:
+  - target:
+      entity_id: media_player.verov
+    data:
+      method: Input.Down
+    action: kodi.call_method
 mode: queued
 icon: mdi:remote
 max: 10
