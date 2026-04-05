@@ -12,13 +12,29 @@ You need to wire the NRF24L01+ to your ESP32 by connecting the three SPI pins (M
 ## Adafruit Feather Example
 My first try with this was using an Adafruit ESP32-S3 Feather.  The default pins for CE and CSN will work fine, so there's a minimum amount of configuration you have to do to get everything working with this board.
 
-## Parts
+### Parts
 Here are the parts you need:
-- [Adafruit ESP32-S3 Feather](https://www.adafruit.com/product/5323) (any feather will probably work - although you might have to double check the default pins)
+- [Adafruit ESP32-S3 Feather](https://www.adafruit.com/product/5323) (the Feathers all come with unsoldered headers)
 - [NRF24L01+](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY)
 - [Seven 3" female to female jumper wires](https://www.adafruit.com/product/794)
 - [Two M2.5x5mm screws](https://www.amazon.com/dp/B0DLKG6JK6) (if you are printing the case provided in this package)
 
-Here's what it looks like with all the pins connected.
+Solder the headers to the Feather, then plug in the wires in the right place.  If you need to, you can check the [Pinout reference at Adafruit](https://learn.adafruit.com/adafruit-esp32-s3-feather/pinouts).  By default, the program uses GPIO8 for the CSN pin and GPIO14 for the CE pin.  You can change the CSN and CE pins in the config if you really want to.  If you are using the case, I cannot stress enough that you should only use **TWO** screws up by the USB-C side of the board.  If you try and screw it two more, you will damage the WiFi antenna.  And probably crack the board, as the holes are smaller than 3mm.  That's probably on purpose so you don't screw screws in there.  Here's what it looks like with all the pins connected.
 
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
+
+and here's the case when closed.
+
+![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
+
+#wESP32
+I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is great, as I don't even need an extra USB cable for power.
+### Parts
+Here are the parts you need:
+- [wESP32](https://wesp32.com)
+- [wESP32-Prog submodule] (https://wesp32.com/wesp32-prog/) (you only need one of these even if you have multiple wESP32 boards)
+- [NRF24L01+](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY)
+- [Seven 3" female to female jumper wires](https://www.adafruit.com/product/794)
+- [Four M2.5x5mm screws](https://www.amazon.com/dp/B0DLKG6JK6) (if you are printing the case provided in this package)
+
+
