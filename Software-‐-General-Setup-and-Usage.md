@@ -22,11 +22,15 @@ Ta da!  The library is now installed.
 In the IDE in the upper right corner there are three dots.  Click on that to get a menu and select NEW TAB.  Name the file `arduino_secrets.h`.  If you're using the Adafruit Feather board I mentioned, you can add the following:
 ```
 #define BROKER_ADDR IPAddress(172,16,1,5)
+#define BROKER_USER "mqtt user"
+#define BROKER_PASS "mqtt password"
 #define SECRET_SSID "Your wireless network name"
 #define SECRET_PASS "Your wireless network password"
 ```
-The BROKER_ADDR is the IP address of your MQTT server.  If you're using the Mosquitto Broker Home Assistant App, that's the IP of your Home Assistant device.  Some MQTT setups require you to have a username and password.  If that's the case for you, also add the following the file:
+The BROKER_ADDR is the IP address of your MQTT broker.  If you're using the Mosquitto Broker Home Assistant App, that's the IP of your Home Assistant device.  If you're MQTT broker doesn't require a username/password, you can omit those from the file.
+
+If you're using something other than GPIO8 and GPIO14 for the CSN and CE pins of the transceiver, you can add them to the file as well. 
 ```
-#define BROKER_USER "mqtt user"
-#define BROKER_PASS "mqtt password"
+#define CE_PIN 2
+#define CSN_PIN 4
 ```
