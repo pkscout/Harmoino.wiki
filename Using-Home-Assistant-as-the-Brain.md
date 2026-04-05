@@ -325,3 +325,34 @@ mode: queued
 icon: mdi:remote
 max: 10
 ```
+## Doing Something When a Button Is Pressed
+This is an example of a general button script that routes to a device specific script based on what device is in the helper.
+```
+alias: UC General Down
+sequence:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: input_text.uc_activity
+            state: kodi
+        sequence:
+          - data: {}
+            action: script.uc_kodi_down
+      - conditions:
+          - condition: state
+            entity_id: input_text.uc_activity
+            state: appletv
+        sequence:
+          - data: {}
+            action: script.uc_appletv_down
+      - conditions:
+          - condition: state
+            entity_id: input_text.uc_activity
+            state: bravia
+        sequence:
+          - data: {}
+            action: script.uc_bravia_down
+mode: queued
+icon: mdi:remote
+max: 10
+```
