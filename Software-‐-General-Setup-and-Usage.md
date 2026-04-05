@@ -34,3 +34,17 @@ If you're using something other than GPIO8 and GPIO14 for the CSN and CE pins of
 #define CE_PIN 2
 #define CSN_PIN 4
 ```
+If you are using the wEPS32 board I mentioned, you can use this in the file instead.
+```
+#define BROKER_ADDR IPAddress(172,16,1,5)
+#define BROKER_USER "mqtt user"
+#define BROKER_PASS "mqtt password"
+#define CE_PIN  2
+#define CSN_PIN 4
+#define USE_WIRED true
+```
+The USE_WIRED option is what tells the sketch to compile for a board that has an Ethernet port instead of WiFi.
+
+If you need to do more configuration, there is an appendix in the wiki with all the options.
+## Install Everything on the ESP32
+You are almost there, I swear.  Plug your board into a USB port on your computer.  Once the board powers up, there is a menu to the right of the three blueish buttons where you can select the option SELECT OTHER BOARD AND PORT.  Find your board in the right hand list, then pick the USB port on the right (it will almost certainly have USB in the name).  After that, click the middle button (the one with the arrow pointing to the left), and that should compile the sketch and upload it to the board.  Once it's done, the board will reboot.
