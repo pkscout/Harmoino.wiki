@@ -4,6 +4,6 @@ You're going to need an ESP32 board that supports WiFi or the RTL8201 LAN chipse
 ## NRF24L01+ Wireless Transceiver Module
 This is the transceiver that will eventually listen for commands from the remote.  I got mine from [Amazon](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY/) (not an affiliate link), but I'm sure you can find them other places too.
 # Wiring Things Up
-At a high level, you need to wire the NRF24L01+ to your ESP32 by connecting the three SPI pins, the two radio pins for CE and CSN (pins 14 and 8 respectively are the default, but you can change that before compiling), 3.3v (do **NOT** use a 5v pin - you will fry the transceiver), and GND.  The only documentation I've found for the NRF24L01+ is in a forum post on the internet, so I'm including it here.
+At a high level, you need to wire the NRF24L01+ to your ESP32 by connecting the three SPI pins (MISO, MOSI, and SCK), the two radio pins for CE and CSN (pins 14 and 8 respectively are the default, but you can change that in the software configuration before compiling), 3.3v (do **NOT** use a 5v pin - you will fry the transceiver), and GND.  The only documentation I've found for the NRF24L01+ pins is in a forum post on the internet, so I'm including it here.
 
-<img width="230" height="241" alt="b421482fb2f9c697f6eecdac9b9c871046985499" src="https://github.com/user-attachments/assets/2df56fb9-d8f5-4fd0-9a7f-657b9e291c21" />
+<img width="230" height="241" alt="b421482fb2f9c697f6eecdac9b9c871046985499" src="https://github.com/user-attachments/assets/2df56fb9-d8f5-4fd0-9a7f-657b9e291c21" /> <img width="266" height="200" alt="9ce3c2dce2da225fb15184ba52acf1474598d193" src="https://github.com/user-attachments/assets/cb200802-0bfe-4e6e-983a-29c4f8006dd1" />
