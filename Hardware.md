@@ -23,7 +23,7 @@ Solder the headers to the Feather, then plug in the wires in the right place.  I
 
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
 
-And here's the case when closed.
+You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage. And here's the case when closed.
 
 ![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
 
@@ -42,7 +42,7 @@ Solder the headers to the wESP32, then plug the wires into the right place.  A w
 
 ![IMG_0062](https://github.com/user-attachments/assets/180c7cab-fc76-4b65-8551-218c15d13fda)
 
-And here's the case when closed.
+You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.  And here's the case when closed.
 
 ![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
 
