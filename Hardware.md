@@ -1,4 +1,6 @@
 # Requirements
+## Harmony Hub Remote
+I know.  It feels like it should go without saying, but you need the Harmony Hub and remote if you're going to use the remote.  Amazingly, you can still [pick these things up](https://www.amazon.com/Logitech-915-000194-Harmony-Control-Smartphone/dp/B00ZYIFXSM/), and the remote is still one of the best ones I've ever used.  You'll only need the hub for the initial pairing.  After that, you can put it in the attic somewhere and thing fondly of what could have been.
 ## ESP32 board
 You're going to need an ESP32 board that supports WiFi or the RTL8201 LAN chipset.  The board also needs to support SPI and define the pins for that via a board definition file.  The board needs to provide 3.3v on the header (as well as ground).  You also need two free GPIO pins (so a total of five pins given the three you need for SPI).
 ## NRF24L01+ Wireless Transceiver Module
