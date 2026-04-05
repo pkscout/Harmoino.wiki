@@ -29,10 +29,7 @@ Solder the headers to the Feather, then plug in the wires in the right place.  I
 
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
 
-You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage. And here's the case when closed.
-
-![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
-
+You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.
 # wESP32 Example
 I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is doubly great, as I don't even need an extra USB cable for power.
 ### Parts
@@ -48,9 +45,12 @@ Solder the headers to the wESP32, then plug the wires into the right place.  A w
 
 ![IMG_0062](https://github.com/user-attachments/assets/180c7cab-fc76-4b65-8551-218c15d13fda)
 
-You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.  And here's the case when closed.
+You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.
+# The Cases
+There are STL files included for both the Adafruit Feather and the wESP32.  In both cases, The top can be printed without supports, but you should print the bottom with supports (I use tree supports).  If you don't print the bottom with supports the USB-C or Ethernet Jack hole might sag at the top, and then the board won't be able to fit right.  You can technically print the top with supports, but some printers might automatically add supports to the top when they are definitely not needed.  If your 3D printer lets you define supports per object, then you can print this in one session.  If not, print the top and bottom separately.
+
+Here's what the two cases look like when closed.
 
 ![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
 
-
-
+![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
