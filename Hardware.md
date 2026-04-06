@@ -16,7 +16,7 @@ You need to wire the NRF24L01+ to your ESP32 by connecting the three SPI pins (M
 
 <img width="230" height="241" alt="b421482fb2f9c697f6eecdac9b9c871046985499" src="https://github.com/user-attachments/assets/2df56fb9-d8f5-4fd0-9a7f-657b9e291c21" /> <img width="266" height="200" alt="9ce3c2dce2da225fb15184ba52acf1474598d193" src="https://github.com/user-attachments/assets/cb200802-0bfe-4e6e-983a-29c4f8006dd1" />
 ## Adafruit Feather Example
-My first try with this was using an Adafruit ESP32-S3 Feather.  I'm pretty sure all the Feathers have the same pinouts and physical dimensions (that's kind of the point with the Feathers), so I suspect almost any Feather would work just as well.  The default pins defined in Harmon for CE and CSN will work fine, so there's a minimum amount of configuration you have to do to get everything working with this board.
+My first try with this was using an Adafruit ESP32-S3 Feather.  I'm pretty sure all the Feathers have the same pinouts and physical dimensions (that's kind of the point with the Feathers), so I suspect almost any Feather would work just as well.  The default pins defined in Harmoino for CE and CSN will work fine, so there's a minimum amount of configuration you have to do to get everything working with this board.
 
 ### Parts
 Here are the parts you need:
