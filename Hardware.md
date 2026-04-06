@@ -47,7 +47,7 @@ Solder the headers to the wESP32, then plug the wires into the right place.  A w
 
 You can kind of tell in this image that the NRF24L01+ sits in that slot at the front of the case.  It goes in kind of at an angle, as there are resistors on the board you don't want to damage.
 # The Cases
-There are STL files included for both the Adafruit Feather and the wESP32.  In both cases, The top can be printed without supports, but you should print the bottom with supports (I use tree supports).  If you don't print the bottom with supports the USB-C or Ethernet Jack hole might sag at the top, and then the board won't be able to fit right.  You can technically print the top with supports, but some printers might automatically add supports to the top when they are definitely not needed.  If your 3D printer lets you define supports per object, then you can print this in one session.  If not, print the top and bottom separately.
+There are STL files included for both the Adafruit Feather and the wESP32.  In both cases, The top can be printed without supports, but you should print the bottom with supports (I use tree supports).  If you don't print the bottom with supports the USB-C or Ethernet Jack hole might sag at the top, and then the board won't fit right.  You can technically print the top with supports, but some printers might automatically add supports to the top when they are definitely not needed.  If your 3D printer lets you define supports per object, then you can print this in one session.  If not, print the top and bottom separately.
 
 Here's what the two cases look like when closed.
 
