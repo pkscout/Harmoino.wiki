@@ -4,7 +4,7 @@ I know.  It feels like it should go without saying, but you need the Harmony Hub
 ## ESP32 board
 You're going to need an ESP32 board that supports WiFi or the RTL8201 LAN chipset.
 
-For WiFi, it seems like almost every board I've tried works fine with the default WiFi package in Arduino.  If the WiFi on the board you pick requires a special WiFi header (i.e. not `WiFi.h`), then you might still be able to get it to work, but you might have to modify the sketch code.
+For WiFi, it seems like almost every board I've tried works fine with the default WiFi package in Arduino.  If the WiFi on the board you pick requires a special WiFi header (i.e. not `WiFi.h`), then you might still be able to get it to work, but you'' probably have to modify the sketch code.
 
 For the RTL8201, I only tested a wESP32, but the code does let you configure basically all the options when initiating the board via `ETH.begin()`, so in theory if your board's RTL8201 doesn't work by default, you should be able to update the Harmoino software config to get it working.
 
