@@ -52,7 +52,7 @@ These are all the settings included when you call `ETH.begin()`.  If your RTL820
 CLICK_DURATION is the maximal duration of a click in ms, and minimal duration for a long press.  WAIT_DURATION is the time in ms to wait after a click to register additional clicks.  SECOND_REPEAT_DURATION is the time in ms to start repeating inputs for type 1 command.  FURTHER_REPEAT_DURATION is time in ms between subsequent repeated inputs for type 1 commands.
 ## Per Button Options
 Every button is defined as one of three types.  You change the type by changing the number for the button.
-- Type 0 : Only accept single clicks separated nu button releases (most responsive)
+- Type 0 : Only accept single clicks separated by button releases (most responsive)
 - Type 1 : Generated repeated clicks when button is held 
 - Type 2 : Registers single clicks, double clicks, multiple clicks (three or more), or long presses
 ```
