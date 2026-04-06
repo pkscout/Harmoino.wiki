@@ -45,7 +45,7 @@ If you are using the wEPS32 board I mentioned, you can use this in the file inst
 ```
 The USE_WIRED option is what tells the sketch to compile for a board that has an Ethernet port instead of WiFi.
 
-If you need to do more configuration, there is an appendix in the wiki with all the options.
+If you need to do more configuration, look at [the Variables page](https://github.com/pkscout/Harmoino/wiki/Variables).
 ## Install Everything on the ESP32
 You are almost there, I swear.  Plug your board into a USB port on your computer.  Once the board powers up, there is a menu to the right of the three blueish buttons where you can select the option SELECT OTHER BOARD AND PORT.  Find your board in the right hand list, then pick the USB port on the right (it will almost certainly have USB in the name).  After that, click the middle button (the one with the arrow pointing to the left), and that should compile the sketch and upload it to the board.  Once it's done, the board will reboot.
 
