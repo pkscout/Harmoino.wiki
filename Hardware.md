@@ -8,7 +8,7 @@ For WiFi, it seems like almost every board I've tried works fine with the defaul
 
 For the RTL8201, I only tested a wESP32, but the code does let you configure basically all the options when initiating the board via `ETH.begin()`, so in theory if your board's RTL8201 doesn't work by default, you should be able to update the Harmoino software config to get it working.
 
-The board also needs to support SPI and define the pins for that via a board definition file.  The board needs to provide 3.3v on the header (as well as ground).  You also need two free GPIO pins (so a total of five pins given the three you need for SPI).
+The board also needs to support SPI and define the pins for that via a board definition file.  The board needs to provide 3.3v on the header (as well as ground).  You also need two free GPIO pins (so a total of five pins given the three you need for SPI, or seven if you are counting the 3.3v and ground).
 ## NRF24L01+ Wireless Transceiver Module
 This is the transceiver that will eventually listen for commands from the remote.  I got mine from [Amazon](https://www.amazon.com/HiLetgo-NRF24L01-Wireless-Transceiver-Module/dp/B00LX47OCY/), but I'm sure you can find them other places too.
 # Wiring Things Up
