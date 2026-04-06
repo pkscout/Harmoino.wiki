@@ -29,7 +29,6 @@ Solder the headers to the Feather, then plug in the wires in the right place.  I
 
 ![IMG_0060](https://github.com/user-attachments/assets/42680960-2f34-4356-9c60-4442360d968b)
 
-
 ## wESP32 Example
 I am one of those people who hate having stuff on 2.5GHz WiFi, so as much as I can, I get stuff onto my wired network.  The PoE powered wESP32 is great for this.  The PoE powered aspect is doubly great, as I don't even need an extra USB cable for power.
 ### Parts
@@ -55,7 +54,7 @@ There are four screw holes for the wESP32.  For the Feather case, I cannot stres
 Once you have the ESP32 mounted, the bottom edge of the bottom print slides into slots in the top.  It will slightly click into place and be held by friction.  If you need to open the case, I find that gently pushing up on the bottom releases it enough that you can slide it with your finger.  With the wESP32, you can just use the network cable as leverage to pop open the case.  With the Feather the USBC cable tends to pop out before the case releases, thus the "push on the buttom" trick.
 
 Here are what the two cases look like when closed.
-
+#### Feather Case
 ![IMG_0061](https://github.com/user-attachments/assets/b025628a-48df-49e6-ba50-a62dd0f4b7ae)
-
+#### wESP32 Case
 ![IMG_0063](https://github.com/user-attachments/assets/36c25137-bbd6-40b7-82e0-b92cea38a29f)
